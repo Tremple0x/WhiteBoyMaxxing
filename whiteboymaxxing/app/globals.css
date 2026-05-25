@@ -1,0 +1,512 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============== FONTS ============== */
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Major+Mono+Display&family=VT323&family=Press+Start+2P&family=Permanent+Marker&family=Monoton&display=swap');
+
+:root {
+  --font-display: 'Bungee', Impact, sans-serif;
+  --font-pixel: 'VT323', monospace;
+  --font-mono: 'Press Start 2P', monospace;
+  --font-graf: 'Permanent Marker', cursive;
+  --font-neon: 'Monoton', cursive;
+
+  --c-neon: #39ff14;
+  --c-toxic: #00ff41;
+  --c-chrome: #c8c8d0;
+  --c-dirty: #e8e3d3;
+  --c-rust: #ff6b1a;
+  --c-blood: #ff2a2a;
+  --c-ink: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0a;
+  color: var(--c-dirty);
+  font-family: var(--font-pixel);
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+::selection {
+  background: var(--c-neon);
+  color: #000;
+}
+
+/* ============== GRAIN / NOISE OVERLAY ============== */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  animation: grainmove 0.5s steps(6) infinite;
+}
+
+@keyframes grainmove {
+  0%   { transform: translate(0,0); }
+  20%  { transform: translate(-3%,-2%); }
+  40%  { transform: translate(2%,3%); }
+  60%  { transform: translate(-1%,2%); }
+  80%  { transform: translate(3%,-3%); }
+  100% { transform: translate(0,0); }
+}
+
+/* ============== CRT SCANLINES ============== */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.25) 3px,
+    rgba(0,0,0,0) 4px
+  );
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(57,255,20,0.06) 50%,
+    transparent 100%
+  );
+  animation: rollscan 6s linear infinite;
+}
+
+@keyframes rollscan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ============== VIGNETTE / CRT CURVE ============== */
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9996;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%);
+  box-shadow: inset 0 0 200px rgba(0,0,0,0.95);
+}
+
+/* ============== NEON GLOWS ============== */
+.neon-green {
+  color: var(--c-neon);
+  text-shadow:
+    0 0 4px #39ff14,
+    0 0 11px #39ff14,
+    0 0 19px #39ff14,
+    0 0 40px #00ff41;
+}
+
+.neon-orange {
+  color: var(--c-rust);
+  text-shadow:
+    0 0 4px #ff6b1a,
+    0 0 11px #ff6b1a,
+    0 0 30px #ff8c1a;
+}
+
+.neon-blood {
+  color: var(--c-blood);
+  text-shadow:
+    0 0 4px #ff2a2a,
+    0 0 14px #ff2a2a;
+}
+
+.neon-chrome {
+  background: linear-gradient(180deg, #fff 0%, #c8c8d0 30%, #888 55%, #fff 70%, #999 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5);
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.3));
+}
+
+/* ============== GLITCH TEXT ============== */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff2a2a;
+  animation: glitch-anim-1 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #00ffff;
+  animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0%   { clip-path: inset(20% 0 60% 0); }
+  20%  { clip-path: inset(60% 0 20% 0); }
+  40%  { clip-path: inset(40% 0 40% 0); }
+  60%  { clip-path: inset(10% 0 75% 0); }
+  80%  { clip-path: inset(85% 0 5% 0); }
+  100% { clip-path: inset(50% 0 35% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0%   { clip-path: inset(85% 0 5% 0); }
+  20%  { clip-path: inset(15% 0 70% 0); }
+  40%  { clip-path: inset(55% 0 30% 0); }
+  60%  { clip-path: inset(35% 0 50% 0); }
+  80%  { clip-path: inset(5% 0 80% 0); }
+  100% { clip-path: inset(70% 0 15% 0); }
+}
+
+/* ============== CHROME BORDER ============== */
+.chrome-border {
+  border: 3px solid;
+  border-image: linear-gradient(45deg, #fff, #888, #fff, #555, #fff) 1;
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.2),
+    0 0 20px rgba(255,255,255,0.1);
+}
+
+.tribal-border {
+  position: relative;
+}
+
+.tribal-border::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--c-chrome);
+  clip-path: polygon(
+    0 10px, 10px 0,
+    calc(100% - 10px) 0, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 0 calc(100% - 10px)
+  );
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ============== WET PAVEMENT ============== */
+.wet-pavement {
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(57,255,20,0.18), transparent 40%),
+    radial-gradient(ellipse at 80% 70%, rgba(255,107,26,0.18), transparent 45%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.08), transparent 50%),
+    linear-gradient(180deg, #0a0a0a 0%, #111 50%, #050505 100%);
+}
+
+.wet-pavement::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 80px,
+      rgba(255,255,255,0.02) 80px,
+      rgba(255,255,255,0.02) 82px
+    );
+  pointer-events: none;
+}
+
+/* ============== FLICKER SIGN ============== */
+.flicker-sign {
+  animation: signflicker 5s infinite;
+}
+
+@keyframes signflicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  20%, 22%, 24%, 55% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+}
+
+/* ============== CRT MONITOR ============== */
+.crt-screen {
+  background:
+    radial-gradient(ellipse at center, rgba(0,30,0,0.95) 0%, rgba(0,10,0,1) 100%);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 60px rgba(0,255,65,0.15),
+    inset 0 0 8px rgba(0,255,65,0.2),
+    0 0 30px rgba(0,255,65,0.2);
+}
+
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.15) 3px,
+    rgba(0,0,0,0) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ============== XP-STYLE BUTTONS ============== */
+.xp-btn {
+  background: linear-gradient(180deg, #fff 0%, #d4d0c8 50%, #aaa6a0 100%);
+  border: 2px outset #fff;
+  color: #000;
+  padding: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.05s;
+}
+
+.xp-btn:active {
+  border-style: inset;
+  transform: translate(1px,1px);
+}
+
+.xp-btn:hover {
+  background: linear-gradient(180deg, #ff8c1a 0%, #ff6b1a 50%, #cc4400 100%);
+  color: #fff;
+}
+
+/* ============== DANGER STRIPES ============== */
+.danger-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    #000,
+    #000 12px,
+    #ffcc00 12px,
+    #ffcc00 24px
+  );
+}
+
+.toxic-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    #000,
+    #000 14px,
+    #39ff14 14px,
+    #39ff14 28px
+  );
+}
+
+/* ============== HOVER GLITCH ============== */
+.hover-glitch:hover {
+  animation: glitch-hover 0.2s infinite;
+}
+
+@keyframes glitch-hover {
+  0%   { transform: translate(0,0); filter: hue-rotate(0deg); }
+  25%  { transform: translate(-2px,1px); filter: hue-rotate(90deg); }
+  50%  { transform: translate(2px,-1px); filter: hue-rotate(180deg); }
+  75%  { transform: translate(-1px,-2px); filter: hue-rotate(270deg); }
+  100% { transform: translate(1px,2px); filter: hue-rotate(360deg); }
+}
+
+/* ============== STAGGER REVEAL ============== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: revealUp 0.8s forwards;
+}
+
+@keyframes revealUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============== MARQUEE ============== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.marquee-track-fast {
+  animation: marqueeScroll 12s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation: marqueeScroll 25s linear infinite reverse;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============== ASCII BOX ============== */
+.ascii-box {
+  font-family: var(--font-pixel);
+  white-space: pre;
+  line-height: 1;
+}
+
+/* ============== CURSOR ============== */
+.cursor-blink::after {
+  content: "_";
+  animation: blink 1s steps(2) infinite;
+  color: var(--c-neon);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ============== FAKE 3D ============== */
+.text-3d {
+  text-shadow:
+    1px 1px 0 #777,
+    2px 2px 0 #666,
+    3px 3px 0 #555,
+    4px 4px 0 #444,
+    5px 5px 0 #333,
+    6px 6px 8px rgba(0,0,0,0.6);
+}
+
+.text-3d-toxic {
+  color: #39ff14;
+  text-shadow:
+    1px 1px 0 #2dd10f,
+    2px 2px 0 #25a80c,
+    3px 3px 0 #1c8009,
+    4px 4px 0 #135806,
+    5px 5px 0 #093003,
+    6px 6px 12px rgba(0,255,65,0.4);
+}
+
+.text-3d-rust {
+  color: #ff6b1a;
+  text-shadow:
+    1px 1px 0 #d65800,
+    2px 2px 0 #b34800,
+    3px 3px 0 #903a00,
+    4px 4px 0 #6d2c00,
+    5px 5px 0 #4a1e00,
+    6px 6px 14px rgba(255,107,26,0.5);
+}
+
+/* ============== FOG / SMOKE ============== */
+.smoke {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+/* ============== DOTTED PUNK BORDER ============== */
+.punk-border {
+  border: 4px dashed var(--c-neon);
+  outline: 4px solid #000;
+  outline-offset: -8px;
+}
+
+/* ============== UTILITIES ============== */
+.font-display { font-family: var(--font-display); }
+.font-pixel { font-family: var(--font-pixel); }
+.font-mono { font-family: var(--font-mono); }
+.font-graf { font-family: var(--font-graf); }
+.font-neon { font-family: var(--font-neon); }
+
+/* Lens curve effect on hero */
+.fisheye {
+  border-radius: 50% / 8%;
+  overflow: hidden;
+}
+
+/* Loading bar */
+.loadbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #39ff14, #00ff41, #39ff14);
+  animation: loadbar 4s ease-in-out infinite;
+  box-shadow: 0 0 12px #39ff14;
+}
+
+@keyframes loadbar {
+  0%   { width: 0%; }
+  15%  { width: 23%; }
+  30%  { width: 28%; }
+  50%  { width: 56%; }
+  70%  { width: 71%; }
+  85%  { width: 92%; }
+  100% { width: 97%; }
+}
+
+/* sticker rotation */
+.sticker {
+  display: inline-block;
+  transform: rotate(-4deg);
+  transition: transform 0.2s;
+}
+.sticker:hover { transform: rotate(2deg) scale(1.05); }
+
+/* Hide scrollbar for marquees */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Screen flicker container */
+.screen-flicker {
+  animation: scrflick 0.1s infinite alternate;
+}
+
+@keyframes scrflick {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.04); }
+}
+
+/* Spotlight beam */
+.beam {
+  background: linear-gradient(
+    180deg,
+    rgba(57,255,20,0.4) 0%,
+    rgba(57,255,20,0.05) 50%,
+    transparent 100%
+  );
+  filter: blur(8px);
+}
